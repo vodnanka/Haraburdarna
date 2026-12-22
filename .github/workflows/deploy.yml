@@ -20,12 +20,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24
 
       - name: Install dependencies
         run: |
@@ -45,7 +45,7 @@ jobs:
         run: (cd dist && zip -r ../atlas-ameriky-dist.zip .)
 
       - name: Upload dist archive
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: atlas-ameriky-dist
           path: atlas-ameriky-dist.zip
@@ -68,7 +68,7 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   release:
     needs: build
@@ -77,7 +77,7 @@ jobs:
       contents: write
     steps:
       - name: Download dist archive
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           name: atlas-ameriky-dist
 
